@@ -1,4 +1,4 @@
- const socket = io("http://localhost:5000");
+ const socket = io("https://realtime-chat-app-m1ki.onrender.com");
 
 const input = document.getElementById("messageInput");
 const messages = document.getElementById("messages");
