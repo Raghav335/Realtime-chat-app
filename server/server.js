@@ -1,4 +1,6 @@
+
 const express = require("express");
+require("dotenv").config();
 const cors = require("cors");
 const http = require("http");
 const { Server } = require("socket.io");
@@ -9,9 +11,9 @@ const app = express();
 let onlineUsers = 0;
 
 // MongoDB Atlas Connection
-mongoose.connect(
-  "mongodb://raghavgupta805288_db_user:Raghav1234@ac-mipouux-shard-00-00.vo5oin3.mongodb.net:27017,ac-mipouux-shard-00-01.vo5oin3.mongodb.net:27017,ac-mipouux-shard-00-02.vo5oin3.mongodb.net:27017/chatdb?ssl=true&replicaSet=atlas-vv65kx-shard-0&authSource=admin&appName=Cluster0"
-)
+
+  mongoose.connect(process.env.MONGO_URI)
+
 .then(() => {
   console.log("✅ MongoDB Connected");
 })
